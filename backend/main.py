@@ -14,7 +14,8 @@ load_dotenv()
 genai_api_key = os.getenv("GEMINI_API_KEY")
 if genai_api_key:
     genai.configure(api_key=genai_api_key)
-
+3
+3
 app = FastAPI()
 
 app.add_middleware(

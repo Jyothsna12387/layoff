@@ -118,7 +118,7 @@ export default function VantageAI() {
 
         setUploading(true);
         try {
-            const resp = await axios.post('http://127.0.0.1:8005/upload-resume', formData, {
+            const resp = await axios.post('http://127.0.0.1:8000/upload-resume', formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
             const data = resp.data.extracted_data;
@@ -155,7 +155,7 @@ export default function VantageAI() {
         setChatMessage("");
 
         try {
-            const resp = await axios.post('http://127.0.0.1:8005/chat', {
+            const resp = await axios.post('http://127.0.0.1:8000/chat', {
                 message: chatMessage,
                 risk_level: result.risk_level,
                 role: form.role,
@@ -181,7 +181,7 @@ export default function VantageAI() {
                 role: form.role,
                 years_experience: parseFloat(form.years_experience) || 0
             };
-            const res = await axios.post("http://127.0.0.1:8005/predict", cleanedForm);
+            const res = await axios.post("http://127.0.0.1:8000/predict", cleanedForm);
             setResult({
                 ...res.data,
                 meter_config: getRiskInfo(res.data.layoff_risk)
@@ -190,7 +190,7 @@ export default function VantageAI() {
 
             // Asynchronously fetch the action plan
             try {
-                const roadmapRes = await axios.post("http://127.0.0.1:8005/roadmap", {
+                const roadmapRes = await axios.post("http://127.0.0.1:8000/roadmap", {
                     role: cleanedForm.role,
                     skills: cleanedForm.skills,
                     years_experience: cleanedForm.years_experience,
